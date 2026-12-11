@@ -173,6 +173,7 @@ if ($stagesToRun -contains 'package') {
         $apksigner = Join-Path $btDir.FullName 'apksigner.bat'
 
         $auditReport = Join-Path $distRoot "$($ident.apk_name).audit.json"
+        if (Test-Path -LiteralPath $auditReport -PathType Leaf) { Remove-Item -LiteralPath $auditReport -Force }
         & $pyExe -X utf8 (Join-Path $appRepo 'environment\verify_distribution_apk.py') `
             --profile personal `
             --app-source (Join-Path $ToolchainRoot 'app') `
