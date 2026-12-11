@@ -3,7 +3,7 @@ param(
     [ValidateSet('prepare','create','build','package','all','install','launch','desktop')]
     [string]$Stage = 'all',
     [string]$ToolchainRoot = (Join-Path $env:LOCALAPPDATA 'km_full'),
-    [string]$IdentityFile = (Join-Path $PSScriptRoot 'config\build_identity.json'),
+    [string]$IdentityFile = '',
     [string]$LibraryVersion = '',
     [int]$Edition = 0,
     [string]$Serial = 'emulator-5580',
@@ -70,6 +70,7 @@ $pyExe = if ($Python) {
     'python'
 }
 
+if (-not $IdentityFile) { $IdentityFile = Join-Path $PSScriptRoot 'config\build_identity.json' }
 $IdentityFile = [IO.Path]::GetFullPath($IdentityFile)
 $contentRoot = Join-Path $PSScriptRoot 'build\resources'
 $distRoot = Join-Path $PSScriptRoot 'dist'
@@ -104,12 +105,26 @@ if ($Stage -eq 'desktop') {
 
 $buildScript = Join-Path $appRepo 'environment\build_personal_app.ps1'
 $gradleFile = Join-Path $ToolchainRoot 'app\build\kanamemory\android\gradle\app\build.gradle'
+$identJson = & $pyExe -X utf8 (Join-Path $appRepo 'tools\app_build_identity.py') read (Join-Path $appRepo 'app') --identity-file $IdentityFile
+if ($LASTEXITCODE -ne 0) { throw 'Failed to read app build identity.' }
+$ident = $identJson | ConvertFrom-Json
+
+$needsCreate = -not (Test-Path -LiteralPath $gradleFile -PathType Leaf)
+if (-not $needsCreate) {
+    $gradleText = Get-Content -LiteralPath $gradleFile -Raw -Encoding UTF8
+    if ($gradleText -notmatch ("applicationId\s+['""]" + [regex]::Escape($ident.package_id) + "['""]")) {
+        Write-Host "[2/3] Existing Gradle project has a different applicationId; cleaning stale project and re-running 'create' for $($ident.package_id) ..."
+        $staleBuild = Join-Path $ToolchainRoot 'app\build\kanamemory'
+        if (Test-Path -LiteralPath $staleBuild) { Remove-Item -LiteralPath $staleBuild -Recurse -Force }
+        $needsCreate = $true
+    }
+}
 $stagesToRun = switch ($Stage) {
     'all' {
-        if (Test-Path -LiteralPath $gradleFile -PathType Leaf) {
-            @('build', 'package')
-        } else {
+        if ($needsCreate) {
             @('create', 'build', 'package')
+        } else {
+            @('build', 'package')
         }
     }
     default { @($Stage) }
@@ -123,9 +138,6 @@ foreach ($s in $stagesToRun) {
 
 if ($stagesToRun -contains 'package') {
     Write-Host '[3/3] Auditing and delivering packaged full-content APK into dist/ ...'
-    $identJson = & $pyExe -X utf8 (Join-Path $appRepo 'tools\app_build_identity.py') read (Join-Path $appRepo 'app') --identity-file $IdentityFile
-    if ($LASTEXITCODE -ne 0) { throw 'Failed to read app build identity.' }
-    $ident = $identJson | ConvertFrom-Json
 
     $apkCandidates = @(
         (Join-Path $ToolchainRoot "app\dist\$($ident.apk_name)"),
