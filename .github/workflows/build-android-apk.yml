@@ -1,0 +1,92 @@
+name: Build Full-Content Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      library_version:
+        description: 'Core library version override (YYYYMMDD.N; leave blank for config/release.json)'
+        required: false
+        default: ''
+      edition:
+        description: 'Core library edition override (positive integer; leave blank for config/release.json)'
+        required: false
+        default: ''
+      release_tag:
+        description: 'Optional existing/new GitHub Release tag (e.g. v0.36.71) to attach APK + .kmlib + GPL source bundle'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.16'
+          cache: pip
+          cache-dependency-path: Kana_memory/environment/windows-py313.lock.txt
+
+      - name: Install locked build dependencies
+        run: python -m pip install -r Kana_memory/environment/windows-py313.lock.txt
+
+      - name: Verify host build environment
+        run: python -X utf8 Kana_memory/tools/build_environment.py --host
+
+      - name: Build, package, and audit full-content Android APK
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $params = @{
+            Stage         = 'all'
+            ToolchainRoot = 'C:\km_full'
+            Python        = $py
+          }
+          if ("${{ inputs.library_version }}") { $params.LibraryVersion = "${{ inputs.library_version }}" }
+          if ("${{ inputs.edition }}") { $params.Edition = [int]"${{ inputs.edition }}" }
+          & .\build_android.ps1 @params
+
+      - name: Upload full-content APK, .kmlib, NOTICE.txt, and GPL-2.0 source bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: kanamemory-full-android
+          path: |
+            dist/*.apk
+            dist/*.kmlib
+            dist/*.sha256.txt
+            dist/*.audit.json
+            dist/NOTICE.txt
+            dist/chinese-audio-cantonese-ekho-source.zip
+
+  publish-android-release:
+    needs: build-android-apk
+    if: inputs.release_tag != ''
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kanamemory-full-android
+          path: release-assets
+
+      - name: Upload APK and redistribution bundle to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.release_tag }}"
+          $files = Get-ChildItem -LiteralPath release-assets -File | Where-Object { $_.Name -notlike '*.audit.json' } | Select-Object -ExpandProperty FullName
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag @files --title "KanaMemory Full Build $tag" --generate-notes
+          } else {
+            gh release upload $tag @files --clobber
+          }

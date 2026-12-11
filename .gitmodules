@@ -1,0 +1,8 @@
+[submodule "Kana_memory"]
+	path = Kana_memory
+	url = https://github.com/ElectronSpark/Kana_memory.git
+	branch = main
+[submodule "kana_memory_corelib"]
+	path = kana_memory_corelib
+	url = https://github.com/ElectronSpark/kana_memory_corelib.git
+	branch = main
