@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "archives": {
+    "python.tgz": {
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.13.16%2B20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "size": 35370434,
+      "sha256": "f326b7a386bf22def82e55dc3b95d2bef8b7c938b4c98ec32dd65433e7720b50",
+      "provenance": "SHA-256 and size from Astral release asset metadata at https://api.github.com/repos/astral-sh/python-build-standalone/releases/tags/20261020"
+    },
+    "gradle.zip": {
+      "url": "https://services.gradle.org/distributions/gradle-9.5.0-bin.zip",
+      "size": 140319124,
+      "sha256": "553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746",
+      "provenance": "SHA-256 from https://services.gradle.org/distributions/gradle-9.5.0-bin.zip.sha256"
+    },
+    "bt.zip": {
+      "url": "https://dl.google.com/android/repository/build-tools_r36_linux.zip",
+      "size": 63737259,
+      "sha256": "5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b",
+      "sha1": "b0b6376977657e8ad9b969bacf4093601da2c6fb",
+      "provenance": "Linux build-tools 36.0.0 size and SHA-1 from https://dl.google.com/android/repository/repository2-3.xml. SHA-256 measured from the verified archive."
+    },
+    "pt.zip": {
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip",
+      "size": 9054187,
+      "sha256": "d230f13842f60f782a8645f9c813f8f845bf36089ea7289f28c48f17979313f1",
+      "provenance": "Google HTTPS archive, platform-tools/source.properties Pkg.Revision=37.0.1. SHA-256 measured locally. No published checksum for this revision in the current SDK index."
+    },
+    "platform.zip": {
+      "url": "https://dl.google.com/android/repository/platform-36_r02.zip",
+      "size": 65878410,
+      "sha256": "37607369a28c5b640b3a7998868d45898ebcb777565a0e85f9acf36f29631d2e",
+      "sha1": "2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576",
+      "provenance": "API 36 revision 2 size and SHA-1 from https://dl.google.com/android/repository/repository2-3.xml. SHA-256 measured from the verified archive."
+    },
+    "template.zip": {
+      "url": "https://codeload.github.com/beeware/briefcase-android-gradle-template/zip/32244ad8bd608cc451f05718d07f2e3429541333",
+      "size": 348439,
+      "sha256": "e57d2ae93624d7db0e125d8dc2ad339297310c7d3679a2776f0071f5f2bda593",
+      "provenance": "GitHub ZIP comment and root identify the pinned BeeWare commit. SHA-256 measured locally."
+    }
+  }
+}

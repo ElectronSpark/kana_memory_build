@@ -1,0 +1,1 @@
+{"name":"kanamemory-paperclip","private":true,"version":"1.0.0","dependencies":{"@embedded-postgres/windows-x64":"18.1.0-beta.16","@paperclipai/server":"2026.1221.0","@paperclipai/ui":"2026.1221.0"}}

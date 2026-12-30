@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>KanaMemory · 项目看板</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#192e3c;--muted:#546979;--line:#dbe3e7;--green:#076b60}
+body{margin:0;background:#f4f7f8;color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif}
+.wrap{width:min(1260px,93vw);margin:auto}
+header{background:#132e40;color:white}.bar,.line,nav,.controls,.brand,.badge,.tag,.top,summary,.row,button{display:flex;align-items:center;gap:10px}
+.bar,.top{justify-content:space-between;flex-wrap:wrap}.bar{padding:19px 0}.brand{font-size:20px;font-weight:650;letter-spacing:.1px}
+.logo{display:flex;align-items:flex-start;gap:3px;height:28px;margin-right:4px}.logo i{display:block;width:7px;border-radius:2px;background:#79dfc7;height:100%}.logo i:nth-child(2){height:58%;background:#fff}.logo i:nth-child(3){height:80%;background:#f8c275}
+#time{font-size:13px;color:#c0d2dd}.badge{font-size:13px;background:#294657;padding:5px 12px;border-radius:6px;gap:7px}.pause{width:8px;height:11px;border:solid #f9c77c;border-width:0 3px}
+main{padding:26px 0 64px}h1,h2,h3,p{margin:0}h1,h2{font-size:22px;letter-spacing:.2px}h3{font-size:17px}
+button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,.paper{background:white;border:1px solid #cfdce1;border-radius:8px}button,input{padding:7px 12px;min-height:39px}
+button,summary{cursor:pointer}button,nav{font-size:14px}button:hover{background:#eaf5f3;color:var(--green)}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #268aab;outline-offset:3px}
+.primary,nav button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#065749;color:white}.paper{border-color:var(--line);box-shadow:0 2px 3px #15334905;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 30px}
+.app{--fg:#245693;--bg:#e9f1fc}.corelib{--fg:#076956;--bg:#e2f4ee}.builder{--fg:#835110;--bg:#fff1d9}
+article{padding:18px 20px;display:flex;flex-direction:column;gap:11px}
+.tag{font-size:13px;line-height:1.8;font-weight:600;background:var(--bg);color:var(--fg);border-radius:5px;justify-content:center;min-width:65px;white-space:nowrap;padding:1px 8px}
+article p,.info,.subtle,.muted,.now{color:var(--muted)}article p{font-size:14px}
+article .bottom{margin-top:auto;padding-top:2px;display:flex;justify-content:space-between;align-items:center}
+.muted,.info,.subtle{font-size:13px}.link{padding:0;min-height:28px;font-size:13px;background:transparent;border:none;color:var(--green)}
+.top{gap:14px}.controls,.line{flex-wrap:wrap}nav{flex-wrap:wrap;gap:6px}nav button{gap:6px;padding:6px 11px}nav span{font-variant-numeric:tabular-nums;font-size:13px;opacity:.88}
+input[type=search]{font-size:14px;width:245px}#total{margin:10px 0}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+.row{display:grid;grid-template-columns:76px minmax(240px,1fr) minmax(255px,1.5fr) 21px;gap:18px;padding:15px 20px}
+.head{background:#eaf0f3;color:#506375;font-weight:600;font-size:13px;padding-block:10px}
+details{border-top:1px solid var(--line)}summary:hover,details[open] summary{background:#f5fbfa}
+.ident{font-family:Consolas,monospace;color:#526676;display:block;font-size:13px;margin-top:5px;text-align:center}
+.now{font-size:14px}.arrow{height:9px;width:9px;border-right:2px solid #637582;border-bottom:2px solid #637582;transform:rotate(45deg);justify-self:center}
+details[open] .arrow{transform:rotate(225deg)}
+.infoBox{margin:0 20px 18px 114px;padding:16px 0 0;border-top:1px solid var(--line)}
+dl{margin:0 0 8px;display:grid;grid-template-columns:86px 1fr;gap:10px}
+dt{color:var(--green);font-weight:600}dd{margin:0}ol{margin:0;padding-left:1.35em}li+li{margin-top:4px}
+dialog{width:min(520px,92vw);max-height:88vh;border:0;border-radius:14px;color:inherit;padding:24px}
+dialog::backdrop{background:#0c213766}dialog p{margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+textarea{padding:10px;width:100%;margin:10px 0;resize:vertical}form .line{justify-content:flex-end}
+[hidden]{display:none!important}#noMatch,#error{padding:30px;text-align:center}#error{color:#914421}
+@media(max-width:980px){.grid{grid-template-columns:1fr;gap:10px}.row{grid-template-columns:70px minmax(0,1fr) 20px;gap:8px 14px}.head{display:none}.now{grid-row:2;grid-column:2}.arrow{grid-column:3;grid-row:1}.infoBox{margin-left:22px}article{gap:6px}.bar{gap:12px}.top{gap:9px}}
+@media(max-width:620px){.wrap{width:92vw}.bar{padding:15px 0}#time{order:2;width:100%}.brand{font-size:17px}.badge{font-size:12px}main{padding-top:20px}h1,h2{font-size:20px}.grid{margin-bottom:24px}.controls,nav,input[type=search]{width:100%}nav{gap:5px}nav button{font-size:13px;flex-grow:1;padding:4px 6px;justify-content:center;gap:4px}.row{padding:14px 12px;grid-template-columns:64px minmax(0,1fr) 12px;column-gap:10px}.now{grid-column:1/4}.tag{min-width:0;font-size:12px}.infoBox{margin:0 14px 16px}dl{display:block}dd{margin:4px 0 12px}article{padding:15px}.primary{padding:6px 10px}summary strong{font-size:15px}}
+select{font:inherit;font-size:14px;color:var(--ink);background:white;border:1px solid #cfdce1;border-radius:8px;min-height:39px;padding:6px 9px}
+.prio{font:600 13px/21px Consolas,monospace;display:inline-block;padding:0 6px;border-radius:4px}
+.P0{color:#9d3528;background:#ffede8}.P1{color:#755000;background:#fff1cf}.P2{color:#425967;background:#ebf0f5}
+.rel,.clear,.doc{color:var(--muted);font-size:13px}.rel,.clear{margin-top:4px;display:block}
+.rels{display:flex;gap:6px;flex-wrap:wrap}
+.rels button{max-width:100%;white-space:normal;line-height:1.45;text-align:left;min-height:30px;font-size:13px;padding:4px 9px;background:#f9fbfc;color:#28546d}
+.rels button:hover{background:#e1f2ed}
+.doc{overflow-wrap:anywhere;min-width:0}.doc span{display:block}.doc span+span{margin-top:3px}
+.cap{display:flex;align-items:flex-start;gap:8px}
+.cap strong{line-height:1.5}
+#trail{font-size:14px;padding:8px 0}#trail button{font-weight:600}
+#filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#total{margin:12px 0 6px}#tip{color:#36576a;font-size:14px;margin:12px 0 14px;line-height:1.65}
+#tip b{color:#0b685e}#tip span{display:inline-block;margin-right:16px}
+@media(max-width:800px){#filters{width:100%}#filters select{flex-grow:1}#filters input[type=search]{flex-grow:1}}
+@media(max-width:620px){.cap{gap:6px}#filters select{min-width:0;width:42%;font-size:13px}.controls{gap:8px}#tip span{display:block}#tip{font-size:13px}.rel,.clear{font-size:12px}.rels button{font-size:13px}.ident{padding-top:1px}}
+</style>
+<header><div class="wrap bar"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>KanaMemory</div><div class="line"><span id="time"></span><span class="badge"><i class="pause"></i>业务暂停 · 仅登记</span></div></div></header>
+<main class="wrap" id="page" hidden>
+<div class="top"><h1>当前状态</h1><button class="primary" id="export"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>导出 CSV</button></div>
+<section class="grid" id="facts" aria-label="当前状态"></section>
+<div class="top"><h2>目标工单</h2><div class="controls"><nav aria-label="工单领域" id="areas"></nav><div id="filters"><select id="priority" aria-label="优先级"><option value="">全部优先级</option><option value="P0">P0 · 基线与风险</option><option value="P1">P1 · 核心路径</option><option value="P2">P2 · 扩展完善</option></select>
+<select id="deps" aria-label="前置关系"><option value="">全部依赖关系</option><option value="root">无前置</option><option value="dependent">有前置</option></select>
+<input type="search" id="query" aria-label="搜索工单" placeholder="搜索编号、目标或验收条件"></div></div></div>
+<div id="tip"><span><b>结单要求</b>　发现问题在原单修正，复验达到目标后才结单。</span><span><b>依赖关系</b>　只约束最终验收，准备工作可并行。</span></div>
+<div id="trail" hidden><button type="button" class="link" id="back">← 返回上次查看</button></div>
+<div class="info" id="total" role="status"></div>
+<section class="paper" aria-label="工单列表"><div class="row head"><span>领域 / 编号</span><span>优先级 / 工单</span><span>现状与差距</span></div><div id="rows"></div><div id="noMatch" hidden>没有匹配的工单。请调整搜索词或切换领域。</div></section>
+</main>
+<div id="error" role="alert" hidden></div>
+<dialog id="dialog"><form id="form"><h3 id="subject"></h3><div id="notes"></div><p class="muted" id="hint"></p><textarea id="memo" rows="4" aria-label="新增备注" placeholder="记录反馈或补充证据，最多 500 字" maxlength="500" required></textarea><div class="line"><button type="button" id="close">关闭</button><button class="primary" id="save">保存备注</button></div></form></dialog>
+<script>
+'use strict';
+const boot=@@BOARD@@;
+function sourcesFor(card){
+ return (card.docs||[]).map(id=>{
+  const hint=data.locations?.[id];
+  return hint ? id+' · '+hint : id;
+ });
+}
+const $=id=>document.getElementById(id), online=Boolean(boot.online);
+const auth=online?location.hash.slice(1):'';
+if(online)history.replaceState(null,'',location.pathname);
+const areas={all:'全部',app:'程序',corelib:'内容',builder:'联合构建'};
+let data,area='all',facts=[],orders=[],selected=[],current;
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+const day=s=>s.slice(0,16).replace('T',' ');
+const notes=r=>data.notes.filter(x=>x.key===r.key&&x.revision===r.revision);
+const label=r=>(online?'写备注':'备注')+(notes(r).length?' · '+notes(r).length:'');
+function feedback(r){
+ const a=el('button','link',label(r));a.type='button';a.onclick=()=>{
+  current=r;$('subject').textContent=r.title;$('notes').replaceChildren();
+  for(const n of notes(r))$('notes').append(el('p','muted',day(n.at)),el('p','',n.note));
+  $('memo').hidden=$('save').hidden=!online;$('memo').required=online;$('memo').value='';
+  $('hint').textContent=online?'仅记入这条记录的当前修订。':'可运行 builder 目录中的 Board-Notes.cmd 追加本地备注。';
+  $('dialog').showModal()
+ };return a
+}
+const byKey=new Map(),children=new Map(),trail=[];
+function resetTrail(){trail.length=0;$('trail').hidden=true}
+function locate(id){
+ const detail=$(id);if(!detail)return;
+ detail.open=true;detail.querySelector('summary').focus({preventScroll:true});detail.scrollIntoView({block:'start'})
+}
+function focusOrder(source,target){
+ trail.push([source.id,area,$('priority').value,$('deps').value,$('query').value]);
+ $('trail').hidden=false;area='all';$('priority').value=$('deps').value='';$('query').value=target.id;
+ show(data);locate(target.id)
+}
+$('back').onclick=()=>{
+ if(!trail.length)return;
+ const [id,a,p,d,q]=trail.pop();area=a;$('priority').value=p;$('deps').value=d;$('query').value=q;
+ $('trail').hidden=!trail.length;show(data);locate(id)
+};
+function related(dl,label,r,keys){
+ const group=el('dd','rels');
+ for(const key of keys){
+  const other=byKey.get(key),btn=el('button','',other.id+' · '+other.title);
+  btn.type='button';btn.onclick=()=>focusOrder(r,other);group.append(btn)
+ }
+ dl.append(el('dt','',label),group)
+}
+function list(){
+ const p=$('priority').value,dep=$('deps').value;
+ const query=$('query').value.toLowerCase().trim().split(/\s+/);
+ const opened=new Set([...document.querySelectorAll('details[open]')].map(x=>x.id));
+ selected=orders.filter(r=>{const s=[r.id,r.title,r.now,r.target,r.first,...r.checks,...sourcesFor(r),...r.refs].join(' ').toLowerCase();return (!p||p===r.priority)&&(!dep||(dep==='root'?r.depends.length===0:r.depends.length>0))&&(area==='all'||r.project===area)&&query.every(q=>/^(app|lib|kit)-\d{2,5}$/.test(q)?q===r.id.toLowerCase():s.includes(q))});
+ $('total').textContent='显示 '+selected.length+' / '+orders.length+' 张工单　按优先级排列，同级前置在先';
+ $('rows').replaceChildren();$('noMatch').hidden=!!selected.length;
+ for(const r of selected){
+  const d=el('details',r.project),s=el('summary','row'),k=el('div'),body=el('div','infoBox'),dl=el('dl');
+  d.id=r.id;d.open=opened.has(r.id);
+  k.append(el('span','tag',r.owner),el('span','ident',r.id));
+  const headline=el('div'),cap=el('div','cap'),sub=children.get(r.key)||[];
+  cap.append(el('span','prio '+r.priority,r.priority),el('strong','',r.title));
+  const relation=(r.depends.length?'前置 '+r.depends.map(x=>byKey.get(x).id).join('、'):'无前置')+(sub.length?'　关联后续 '+sub.length+' 项':'');
+  headline.append(cap,el('span','rel',relation));
+  s.append(k,headline,el('span','now',r.now),el('span','arrow'));
+  dl.append(el('dt','','交付目标'),el('dd','',r.target),el('dt','','建议起点'),el('dd','',r.first));
+  const checks=el('ol'),box=el('dd');for(const text of r.checks)checks.append(el('li','',text));
+  box.append(checks);dl.append(el('dt','','验收条件'),box);
+  if(r.depends.length)related(dl,'验收前置',r,r.depends);
+  if(sub.length)related(dl,'关联后续',r,sub);
+  const docs=el('dd','doc');for(const text of sourcesFor(r))docs.append(el('span','',text));
+  dl.append(el('dt','','设计依据'),docs);
+  body.append(dl,feedback(r));d.append(s,body);$('rows').append(d)
+ }
+}
+function show(v){
+ data=v;const cards=data.cards.filter(x=>!x.orphan);
+ const rank=r=>Object.keys(areas).indexOf(r.project);
+ facts=cards.filter(r=>r.kind==='status').sort((a,b)=>rank(a)-rank(b));orders=cards.filter(r=>r.kind==='order');
+ byKey.clear();children.clear();
+ for(const r of orders){
+  byKey.set(r.key,r);
+  for(const key of r.depends){if(!children.has(key))children.set(key,[]);children.get(key).push(r.key)}
+ }
+ for(const option of $('priority').options){
+  if(!option.value)continue;
+  option.textContent=option.textContent.split(' (')[0]+' ('+orders.filter(r=>r.priority===option.value).length+')'
+ }
+ if(facts.length!==3||cards.length!==facts.length+orders.length)throw Error();
+ $('time').textContent='更新于 '+day(data.at);$('facts').replaceChildren();$('areas').replaceChildren();
+ for(const r of facts){
+  const a=el('article','paper '+r.project),line=el('div','line'),b=el('div','bottom');
+  line.append(el('span','tag',r.owner),el('h3','',r.title));a.append(line);
+  for(const text of r.facts)a.append(el('p','',text));
+  const go=el('button','link','查看'+r.owner+'工单 →');go.onclick=()=>{resetTrail();$('priority').value=$('deps').value='';area=r.project;$('query').value='';show(data);$('areas').scrollIntoView({block:'start'});$('areas').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+  b.append(go,feedback(r));a.append(b);$('facts').append(a)
+ }
+ for(const [id,name] of Object.entries(areas)){
+  const btn=el('button','',name);btn.setAttribute('aria-pressed',String(id===area));
+  btn.append(el('span','',String(orders.filter(r=>id==='all'||r.project===id).length)));
+  btn.onclick=()=>{resetTrail();area=id;for(const b of $('areas').children)b.setAttribute('aria-pressed',String(btn===b));list()};
+  $('areas').append(btn)
+ }
+ list();$('page').hidden=false
+}
+async function api(path,params){
+ const res=await fetch('/'+path,{method:'POST',headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},body:JSON.stringify(params)});
+ if(!res.ok)throw Error();return res.json()
+}
+$('priority').onchange=$('deps').onchange=$('query').oninput=()=>{resetTrail();list()};$('close').onclick=()=>$('dialog').close();
+$('form').onsubmit=async ev=>{
+ ev.preventDefault();if(!online||!current||!$('memo').value.trim())return;
+ $('save').disabled=true;
+ try{show(await api('note',{key:current.key,revision:current.revision,text:$('memo').value.trim()}));$('dialog').close()}
+ catch{$('hint').textContent='未保存。请检查修订和本机批注窗口。'}finally{$('save').disabled=false}
+};
+$('export').onclick=()=>{
+ const csv=[['类别','领域','编号','优先级','标题','现状','交付目标','建议起点','验收条件','验收前置','关联后续','设计依据','备注']];
+ for(const r of [...facts,...selected])csv.push([r.kind==='status'?'当前状态':'目标工单',r.owner,r.id,r.priority||'',r.title,r.now||r.facts.join('\n'),r.target||'',r.first||'',(r.checks||[]).join('\n'),(r.depends||[]).join('、'),(children.get(r.key)||[]).join('、'),sourcesFor(r).join('\n'),notes(r).map(n=>n.note).join('\n')]);
+ const quote=v=>'"'+(/^\s*[=+\-@]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"';
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv.map(x=>x.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=el('a');a.href=url;a.download='KanaMemory-'+area+'-'+data.at.slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+(async()=>{try{show(online?await api('view',{}):boot)}catch{$('error').hidden=false;$('error').textContent='无法读取当前看板。请重新打开本地入口。'}})();
+</script></html>

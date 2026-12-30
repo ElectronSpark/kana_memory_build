@@ -1,0 +1,1045 @@
+{
+  "schema_version": 2,
+  "project": "builder",
+  "items": [
+    {
+      "id": "B01",
+      "kind": "version",
+      "revision": 3,
+      "title": "公开与本人版共用组装，分别验收",
+      "owner": "构建岗",
+      "spec": "builder/DB65724672D91",
+      "criteria": [
+        "B01@2"
+      ],
+      "depends": [
+        "builder/ARCH-01.A4",
+        "corelib/教16"
+      ],
+      "state": "gap",
+      "detail": "同一组合共用已核实的资源和构建证据。两渠道分别核授权和回读，打包成功不能作为签收。 两种渠道共用组装校验，各自核准与验收。共同教学核心、公开核心库、安装随附范围不同。",
+      "scope": "gap",
+      "acceptance": [
+        "组装、验证、发行条件、发布、交付分别留证。共同缺陷标出两渠道，单侧缺件不冲销另一侧结果。",
+        "正式身份、许可、独验、专机、授权、同版双件和各级回执分别核对。",
+        "公开对源码、完整内容包、可复建调试 APK",
+        "定向另验身份、批准范围、设备、升级与签收",
+        "不把选修随包等同必修",
+        "个人、调试、测试及正式等版本的随附内容均须可公开、许可相容且满足公开条件。含早期网采及回退资源，缺证一律排除。"
+      ],
+      "refs": [
+        "builder/D911526685AF9",
+        "builder/D8BF3539A8E27",
+        "builder/D2F6FED4A9794",
+        "builder/DC137DB152A74",
+        "builder/D4AAC23E305DE",
+        "builder/DB94C5C57A966",
+        "builder/D40E50BB24756",
+        "corelib/D3728628B3BD3",
+        "corelib/DE7E03E755788",
+        "corelib/D47E617D112F7"
+      ],
+      "parent": "",
+      "aliases": [
+        "Q01",
+        "Q20",
+        "B01",
+        "B02",
+        "U16",
+        "库12-05",
+        "corelib/库12-05",
+        "教16"
+      ]
+    },
+    {
+      "id": "B02",
+      "kind": "version",
+      "revision": 3,
+      "title": "用全部合规内容公开复建完整调试版",
+      "owner": "构建岗",
+      "spec": "builder/DB65724672D91",
+      "criteria": [
+        "B02@2"
+      ],
+      "depends": [
+        "builder/ARCH-01.A1",
+        "builder/ARCH-01.A4",
+        "corelib/教16"
+      ],
+      "state": "gap",
+      "detail": "公开目标包括源码、完整内容包、明确测试用途的调试 APK 及分发附件。逐件核许可和下载回读。",
+      "scope": "gap",
+      "acceptance": [
+        "用公布的三仓版本独立复建，记录差异；公开源码、全部符合教16的内容和明确用途的调试包。",
+        "可启动、导入并打开课程，逐件回读附件，不将调试身份作为正式发行。",
+        "个人、调试、测试及正式等版本的随附内容均须可公开、许可相容且满足公开条件。含早期网采及回退资源，缺证一律排除。"
+      ],
+      "refs": [
+        "builder/D4167020A1BF0",
+        "builder/D7253DFAE68A5",
+        "builder/DC6F87DA7CC44",
+        "builder/D4AAC23E305DE",
+        "builder/DCDBBEE063B99",
+        "builder/D22609D55D83B",
+        "corelib/D47E617D112F7"
+      ],
+      "parent": "",
+      "aliases": [
+        "教16"
+      ]
+    },
+    {
+      "id": "B03",
+      "kind": "version",
+      "revision": 1,
+      "title": "两个构建入口遇版次为零或负数时停止并提示更正",
+      "owner": "构建岗",
+      "spec": "builder/DB65724672D91",
+      "criteria": [
+        "B03@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "Python --edition 和 PowerShell -Edition 均要求正整数。仅未填时用合法默认值。旧快照的 PowerShell 静默回退不再适用，双入口行为未实测。",
+      "scope": "gap",
+      "acceptance": [
+        "未填取合法配置，显式正数按输入。缺省配置不合法不得据此继续",
+        "显式填 0 或负数时在组装前停止，显示原输入及可用默认值，改正后再构建",
+        "两入口分别核提示、退出及更正后的实际印章。不得以旧包或重组装前的结果代替"
+      ],
+      "refs": [
+        "builder/DF80DD017DF0D",
+        "builder/DE8C65A5134A9",
+        "builder/D52843F2D96DC",
+        "builder/DAE3D144A1056",
+        "builder/DE471631EF284",
+        "corelib/D36224E4BEB1E",
+        "app/D8E7B8E85CCA1"
+      ],
+      "parent": "",
+      "aliases": [
+        "EB03",
+        "EB05",
+        "EL18",
+        "edition",
+        "版次"
+      ]
+    },
+    {
+      "id": "ARCH-01.A1",
+      "kind": "goal",
+      "revision": 2,
+      "title": "空目录仅靠三仓与公开依赖取源",
+      "owner": "构建岗",
+      "spec": "builder/D14CCB0CC132B",
+      "criteria": [
+        "A1@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "临时文档仓只可重建看板基线。真实取源仍需独立验证三仓提交、工具锁、缺依赖与路径回退。",
+      "scope": "gap",
+      "acceptance": [
+        "两个空工作区仅用选定三仓和公开工具，重建同一组合。保留实际路径、提交、锁与下载校验",
+        "子模块冲突、手工换 HEAD、隐蔽差异、缺依赖或临时源回退均要明确拒绝，邻区无变化"
+      ],
+      "refs": [
+        "builder/DAE3D144A1056",
+        "builder/D17E6A25CCEDD",
+        "builder/D1C54BC5B7095"
+      ],
+      "parent": "",
+      "aliases": []
+    },
+    {
+      "id": "ARCH-01.A2",
+      "kind": "asset",
+      "revision": 2,
+      "title": "构建输出、缓存和源树彼此隔离",
+      "owner": "构建岗",
+      "spec": "builder/D14CCB0CC132B",
+      "criteria": [
+        "A2@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "真实组合须核两工作空间并发、局部失效、故障修复及仓外独有成果。目录存在不能替代实物验证。",
+      "scope": "gap",
+      "acceptance": [
+        "两组合并发，一组变教材，一组不动。核实缓存命中、实物、源树前后和仓外唯一成果",
+        "损坏缓存只重算受影响项。输入中途变化或输出回指源码时不可发布。删去可再生区仍可重建"
+      ],
+      "refs": [
+        "builder/DEA79A35FFA09",
+        "builder/DFF2F4C5FAB10",
+        "builder/D819703FB9BEB"
+      ],
+      "parent": "",
+      "aliases": []
+    },
+    {
+      "id": "ARCH-01.A3",
+      "kind": "goal",
+      "revision": 3,
+      "title": "换版后核对资源、许可与进度",
+      "owner": "构建岗",
+      "spec": "builder/D14CCB0CC132B",
+      "criteria": [
+        "A3@2"
+      ],
+      "depends": [
+        "corelib/教08",
+        "app/A06",
+        "app/A07",
+        "corelib/教16"
+      ],
+      "state": "gap",
+      "detail": "核旧新修订、实际读包及换序，遇到歧义不得静默继承。各定义仓分别提供证据。",
+      "scope": "gap",
+      "acceptance": [
+        "核旧新修订、许可附件、实际读包、主线换序与专项分离，交还前后受控记录",
+        "同名异义、改答案依据、旧档归属不明时不得静默继承。局部缺许可阻止相应分发",
+        "个人、调试、测试及正式等版本的随附内容均须可公开、许可相容且满足公开条件。含早期网采及回退资源，缺证一律排除。"
+      ],
+      "refs": [
+        "builder/D63FEE5EAA8E5",
+        "builder/DD2265C198D91",
+        "builder/D2E8973163848",
+        "corelib/D47E617D112F7"
+      ],
+      "parent": "",
+      "aliases": [
+        "教16"
+      ]
+    },
+    {
+      "id": "ARCH-01.A4",
+      "kind": "version",
+      "revision": 2,
+      "title": "把验收绑定到最终安装包和内容包",
+      "owner": "构建岗",
+      "spec": "builder/D14CCB0CC132B",
+      "criteria": [
+        "A4@1"
+      ],
+      "depends": [
+        "builder/ARCH-01.A2"
+      ],
+      "state": "gap",
+      "detail": "需同批资源、独立包、最终 APK、签名与分渠道回执。换签或重组不得直接沿用旧结论。",
+      "scope": "gap",
+      "acceptance": [
+        "对同版资源、独立包及最终 APK 分渠道列深验、独验、签名、设备和交付原件",
+        "调试包、重组后异件、换签、上传附件或仅本地回执均不得冒充下一阶段。本人版另核 [A09](../../app/docs/目标验收.md)"
+      ],
+      "refs": [
+        "builder/DC598CC35D4E5",
+        "builder/D8114E3A0FD72",
+        "builder/D77EBAFBDDF39",
+        "builder/D4AAC23E305DE"
+      ],
+      "parent": "",
+      "aliases": []
+    },
+    {
+      "id": "ARCH-01.A5",
+      "kind": "goal",
+      "revision": 2,
+      "title": "从三仓重建暂停且没有实票的看板",
+      "owner": "构建岗",
+      "spec": "builder/D14CCB0CC132B",
+      "criteria": [
+        "A5@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "本地基线可独立核对。生产接入仍需原账、独立新根、差异与冲突验证，不能据文档恢复在途或授权。",
+      "scope": "gap",
+      "acceptance": [
+        "关闭服务与旧账后重建到独立空根。复算基线摘要，全停且无实票。已有库只预览三方差异",
+        "重复导入、同字段冲突、删源、断链、人工备注、分支落后、首次只读开库均不得覆盖原状态"
+      ],
+      "refs": [
+        "builder/DA0B9B5A01AC6",
+        "builder/DF8771CA56E30",
+        "builder/D2143707F5A76",
+        "builder/DE90D713A8E3F",
+        "builder/D802ECB972890"
+      ],
+      "parent": "",
+      "aliases": []
+    },
+    {
+      "id": "ARCH-01.A6",
+      "kind": "gap",
+      "revision": 2,
+      "title": "同一动作只领一次，作者与独验分离",
+      "owner": "构建岗",
+      "spec": "builder/D14CCB0CC132B",
+      "criteria": [
+        "A6@1"
+      ],
+      "depends": [],
+      "state": "unknown",
+      "detail": "正式双工作区须核身份、代次、原回执和换票。全停下没有领取与派发入口。",
+      "scope": "unknown",
+      "acceptance": [
+        "两工作空间同时争同一动作，唯一成功。作者、干净独验和最终核收可区分。核实交付后续领",
+        "同键异输入、旧代次、污染预检、作者自验和跨线误领均拒绝。换票须保留合格原件的关联"
+      ],
+      "refs": [
+        "builder/D7FE44B89908C",
+        "builder/DAE3C63A239F3",
+        "builder/D6EE9C84D5A87"
+      ],
+      "parent": "",
+      "aliases": []
+    },
+    {
+      "id": "ARCH-01.A7",
+      "kind": "gap",
+      "revision": 2,
+      "title": "异常退出后核原件，避免重复执行",
+      "owner": "构建岗",
+      "spec": "builder/D14CCB0CC132B",
+      "criteria": [
+        "A7@1"
+      ],
+      "depends": [],
+      "state": "unknown",
+      "detail": "未决效果不得重投。真实宿主及执行会话的断点、迟到原件和人工留置尚待同版核验。",
+      "scope": "unknown",
+      "acceptance": [
+        "分别模拟提交前后退出、双端同时丢失、迟到原件和人工留置。核在途、旧代次、应用次数与独立后继",
+        "未知效果零重投。只允许有证据的补收，不能把进程消失当作无副作用。宿主自启与真实断电须另证"
+      ],
+      "refs": [
+        "builder/DD5C386A83DF3",
+        "builder/D31C4A5930A7D"
+      ],
+      "parent": "",
+      "aliases": []
+    },
+    {
+      "id": "ARCH-01.A8",
+      "kind": "gap",
+      "revision": 2,
+      "title": "局部阻塞不拖住两条线",
+      "owner": "构建岗",
+      "spec": "builder/D14CCB0CC132B",
+      "criteria": [
+        "A8@1"
+      ],
+      "depends": [],
+      "state": "unknown",
+      "detail": "真实接入需验证同因去重、无进展静默、独立后继和专项空窗。现阶段不启用恢复或计时器。",
+      "scope": "unknown",
+      "acceptance": [
+        "重放空库、两线同时缺源、单项留置、普通队列持续有票、专项窗口到期",
+        "同因一次提示，无进展静默。不得全线锁死或抢活票。全停下全部入口保持禁派，阅读不写业务状态"
+      ],
+      "refs": [
+        "builder/D3DC114D53434",
+        "builder/D164877C16A84",
+        "builder/D9F2AEDB3AC36"
+      ],
+      "parent": "",
+      "aliases": []
+    },
+    {
+      "id": "SRC-01",
+      "kind": "gap",
+      "revision": 1,
+      "title": "区分旧快照子模块和新组合的固定版本",
+      "owner": "构建岗",
+      "spec": "builder/D6A71D1A3D68B",
+      "criteria": [
+        "SRC-01@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "公开快照、定向发行和新架构的取源依据不同。同级路径回退可能误选副本。",
+      "scope": "gap",
+      "acceptance": [
+        "比对选定提交、实际路径、子模块状态、覆盖值与锁；冲突或脏输入明确退出，预览不更新检出。"
+      ],
+      "refs": [
+        "builder/D17E6A25CCEDD",
+        "builder/D47AB8D0BAE3B",
+        "builder/DAE3D144A1056"
+      ],
+      "parent": "builder/ARCH-01.A1",
+      "aliases": []
+    },
+    {
+      "id": "SRC-02",
+      "kind": "gap",
+      "revision": 1,
+      "title": "工具链与锁文件逐件可重取",
+      "owner": "构建岗",
+      "spec": "builder/D6A71D1A3D68B",
+      "criteria": [
+        "SRC-02@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "历史 JDK 后缀和命令行工具精确版本未证。宿主、工作区和 Android 运行依赖须分开。",
+      "scope": "gap",
+      "acceptance": [
+        "Windows x86-64 按快照核 CPython 3.13.16、锁、SDK、JDK 和平台工具。缺件列清单，公开复建不依赖私人签名材料。"
+      ],
+      "refs": [
+        "builder/D1C54BC5B7095",
+        "builder/DAE3D144A1056",
+        "builder/DD74A153D19E0"
+      ],
+      "parent": "builder/ARCH-01.A1",
+      "aliases": []
+    },
+    {
+      "id": "BLD-01",
+      "kind": "gap",
+      "revision": 1,
+      "title": "固定工作空间、工具根和生成路径",
+      "owner": "构建岗",
+      "spec": "builder/DA79AFEF6A1F2",
+      "criteria": [
+        "BLD-01@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "重建会重置资源根，切换身份可能重置生成工程。临时目录清理后也有可编译却无法启动的先例。",
+      "scope": "gap",
+      "acceptance": [
+        "生成与源码分离，身份各用专属持久短路径。并发或失败时另一工作区输入和成果不变。启动类和模板齐全。"
+      ],
+      "refs": [
+        "builder/DFF2F4C5FAB10",
+        "builder/DEA79A35FFA09"
+      ],
+      "parent": "builder/ARCH-01.A2",
+      "aliases": []
+    },
+    {
+      "id": "BLD-02",
+      "kind": "gap",
+      "revision": 1,
+      "title": "只复用输入和输出均相符的缓存",
+      "owner": "构建岗",
+      "spec": "builder/DA76D2A3D6469",
+      "criteria": [
+        "BLD-02@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "合成增量成绩未覆盖实际 Gradle 和教材组合。",
+      "scope": "gap",
+      "acceptance": [
+        "逐节点核输入字节、上游、配方、参数与工具。只改教材仍核内置资源与成包；损坏缓存隔离，删除后可再生。"
+      ],
+      "refs": [
+        "builder/D819703FB9BEB",
+        "builder/DEA79A35FFA09"
+      ],
+      "parent": "builder/ARCH-01.A2",
+      "aliases": []
+    },
+    {
+      "id": "BLD-03",
+      "kind": "gap",
+      "revision": 2,
+      "title": "核实资源目录、独立核心包及扩展的对应关系",
+      "owner": "构建岗",
+      "spec": "builder/D85710ABD1318",
+      "criteria": [
+        "BLD-03@2"
+      ],
+      "depends": [
+        "corelib/教16",
+        "builder/B03"
+      ],
+      "state": "gap",
+      "detail": "资源目录不可更名充当核心包。旧快照的工具默认版次和非正值处理不同，扩展包自动组装范围未证。",
+      "scope": "gap",
+      "acceptance": [
+        "核实际身份、内容日期、版次、主库与四副库、教学库、媒体、印章和独立包；逐个列扩展依赖与兼容核心。",
+        "个人、调试、测试及正式等版本的随附内容均须可公开、许可相容且满足公开条件。含早期网采及回退资源，缺证一律排除。",
+        "两入口均核未填、显式正值、零和负值。显式非正值停止并提示原值和合法默认值，禁止静默回退。"
+      ],
+      "refs": [
+        "builder/DE8C65A5134A9",
+        "builder/D6824019EB1C6",
+        "builder/D10217D1EE9BF",
+        "builder/D2E8973163848",
+        "builder/D63FEE5EAA8E5",
+        "corelib/D47E617D112F7"
+      ],
+      "parent": "builder/B01",
+      "aliases": [
+        "教16",
+        "B03",
+        "EB03"
+      ]
+    },
+    {
+      "id": "BLD-04",
+      "kind": "gap",
+      "revision": 2,
+      "title": "让深验报告对应到最终交付的文件",
+      "owner": "构建岗",
+      "spec": "builder/D1DC2177EA321",
+      "criteria": [
+        "BLD-04@2"
+      ],
+      "depends": [
+        "corelib/教16"
+      ],
+      "state": "gap",
+      "detail": "verify 和 Android 封装可能分别生成资源，旧检查不会自然覆盖新字节。",
+      "scope": "gap",
+      "acceptance": [
+        "只读核送验件、组合、身份、完整资源和审计输出。旧快照另核 165 假名和至少 3000 词，不作今后学习门槛。",
+        "退出码、结构结果和实际输出均匹配；不能以重建后的新文件替代原件。",
+        "个人、调试、测试及正式等版本的随附内容均须可公开、许可相容且满足公开条件。含早期网采及回退资源，缺证一律排除。"
+      ],
+      "refs": [
+        "builder/D8114E3A0FD72",
+        "builder/D77EBAFBDDF39",
+        "builder/D1A637398C557",
+        "builder/DC598CC35D4E5",
+        "corelib/D47E617D112F7"
+      ],
+      "parent": "builder/B01",
+      "aliases": [
+        "教16"
+      ]
+    },
+    {
+      "id": "BLD-05",
+      "kind": "gap",
+      "revision": 2,
+      "title": "区分桌面、Android 各阶段和四种身份",
+      "owner": "构建岗",
+      "spec": "builder/DD107BC36F539",
+      "criteria": [
+        "BLD-05@2"
+      ],
+      "depends": [
+        "corelib/教16"
+      ],
+      "state": "gap",
+      "detail": "预览不覆盖 Android；Demo、完整调试、可选 RC02 和本人身份有不同的数据边界。",
+      "scope": "gap",
+      "acceptance": [
+        "逐件查 ID、显示名、构建号、架构及实际启动来源。单独阶段须有前置，构建不自动安装、启动或上传。",
+        "个人、调试、测试及正式等版本的随附内容均须可公开、许可相容且满足公开条件。含早期网采及回退资源，缺证一律排除。"
+      ],
+      "refs": [
+        "builder/D252852ED7665",
+        "builder/DC6F87DA7CC44",
+        "builder/DC598CC35D4E5",
+        "corelib/D47E617D112F7"
+      ],
+      "parent": "builder/B01",
+      "aliases": [
+        "教16"
+      ]
+    },
+    {
+      "id": "REL-01",
+      "kind": "version",
+      "revision": 2,
+      "title": "公开素材、源码与许可附件逐件同版",
+      "owner": "构建岗",
+      "spec": "builder/DE7BE33FB7C3A",
+      "criteria": [
+        "REL-01@2"
+      ],
+      "depends": [
+        "corelib/教16"
+      ],
+      "state": "gap",
+      "detail": "旧映射和仓级声明不能代替目标批次的许可和来源。",
+      "scope": "gap",
+      "acceptance": [
+        "对照实际媒体、映射条数与去重路径，排除私人及无公开许可音频。源码 ZIP、摘要、两份 NOTICE 及对应许可与修改说明匹配。",
+        "个人、调试、测试及正式等版本的随附内容均须可公开、许可相容且满足公开条件。含早期网采及回退资源，缺证一律排除。"
+      ],
+      "refs": [
+        "builder/D35BBD31577AE",
+        "builder/D52843F2D96DC",
+        "builder/D63FEE5EAA8E5",
+        "builder/D22609D55D83B",
+        "corelib/D47E617D112F7"
+      ],
+      "parent": "builder/B02",
+      "aliases": [
+        "教16"
+      ]
+    },
+    {
+      "id": "REL-02",
+      "kind": "version",
+      "revision": 2,
+      "title": "核对定向交付边界和接收端回执",
+      "owner": "构建岗",
+      "spec": "builder/DE7BE33FB7C3A",
+      "criteria": [
+        "REL-02@2"
+      ],
+      "depends": [
+        "corelib/教16"
+      ],
+      "state": "gap",
+      "detail": "1.0.50 仅证原批本地交付，云端同步和本人签收单列。后续版本须独立核证。 A00001012 已发布给本人并有本地回读，未证云端同步、本人签收或公开分发权。合格版需逐项结转未覆盖内容。",
+      "scope": "gap",
+      "acceptance": [
+        "正式发布后核原指定 gdrive。仅核同版核心、扩展与 APK，内容先于 APK。同名异件或路径异常停止，不覆盖。",
+        "原回执和目标字节一致后仅记本地完成。体验建议最多三项。",
+        "核两件原件和构建、发布、回执、退出记录的关联",
+        "支持的渠道逐一回读，签收由本人给出",
+        "每个可用版本最多三项重点体验，列入口、操作和观察点",
+        "个人、调试、测试及正式等版本的随附内容均须可公开、许可相容且满足公开条件。含早期网采及回退资源，缺证一律排除。"
+      ],
+      "refs": [
+        "builder/DB94C5C57A966",
+        "builder/D6F0B15B7DF0F",
+        "builder/DC598CC35D4E5",
+        "app/D6248FA32F76D",
+        "app/D12F71B2CE3BA",
+        "app/DC706799633E1",
+        "app/DFDD065CF2E1D",
+        "app/D495A8BBC36C1",
+        "app/DB67CCEF4EA4E",
+        "app/T7DEC58E770D7/R60",
+        "corelib/D47E617D112F7"
+      ],
+      "parent": "builder/B01",
+      "aliases": [
+        "A00001012",
+        "Q20",
+        "Q01",
+        "Q19",
+        "R60",
+        "APP-G37",
+        "app/APP-G37",
+        "教16"
+      ]
+    },
+    {
+      "id": "REL-03",
+      "kind": "version",
+      "revision": 2,
+      "title": "签名、设备、验收与发布各自留证",
+      "owner": "构建岗",
+      "spec": "builder/DD107BC36F539",
+      "criteria": [
+        "REL-03@2"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "未签名或调试版不能证明正式版本合格。旧版独有未决项需要结转。",
+      "scope": "gap",
+      "acceptance": [
+        "最终字节对照证书、ID、非调试、同版核心、设备场景和独验，区分局部离线与全断网。",
+        "逐项记成功、失败、未验或有据不适用。换签重核，核发布编号与目标回读。",
+        "R2-v3、B1-v3 仅离线工具已收，R1-v3 原退回保留。A1358 两文件补证不代替整批核收、真机或发布。"
+      ],
+      "refs": [
+        "builder/DC6F87DA7CC44",
+        "builder/D4AAC23E305DE",
+        "builder/DB94C5C57A966",
+        "app/D8CA9012F988F",
+        "app/D8785F503B685"
+      ],
+      "parent": "builder/B01",
+      "aliases": [
+        "Q01",
+        "RV03",
+        "WF39",
+        "A00001358"
+      ]
+    },
+    {
+      "id": "REL-04",
+      "kind": "research",
+      "revision": 1,
+      "title": "防止两个工作流对同名附件互相覆盖",
+      "owner": "构建岗",
+      "spec": "builder/D64D1C181E654",
+      "criteria": [
+        "REL-04@1"
+      ],
+      "depends": [],
+      "state": "unknown",
+      "detail": "内容工作流和 Android 工作流可向同标签上传不同字节，通配符还可能夹带旧输出。触发调整待设计。",
+      "scope": "unknown",
+      "acceptance": [
+        "按事件、标签、引用、实际 SDK、运行号核对两批摘要，同名异件停交。附件上传成功不计发布。"
+      ],
+      "refs": [
+        "builder/D2E21E98AC369",
+        "builder/DC598CC35D4E5"
+      ],
+      "parent": "builder/B02",
+      "aliases": []
+    },
+    {
+      "id": "UP-01",
+      "kind": "version",
+      "revision": 1,
+      "title": "应用覆盖更新与独立并存分别验",
+      "owner": "构建岗",
+      "spec": "builder/DAD995B48801A",
+      "criteria": [
+        "UP-01@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "独立新装不覆盖同 ID 续签升级、旧档迁移或可降级性。",
+      "scope": "gap",
+      "acceptance": [
+        "核新旧 ID、证书连续性、版本方向、隔离备份的实际恢复、入口与数据目录；主线位置、专项历史和词义变更逐项对照。"
+      ],
+      "refs": [
+        "builder/DD77DD6AB2A58",
+        "builder/D63FEE5EAA8E5"
+      ],
+      "parent": "builder/ARCH-01.A3",
+      "aliases": []
+    },
+    {
+      "id": "UP-02",
+      "kind": "gap",
+      "revision": 1,
+      "title": "单换核心和增减扩展分别验",
+      "owner": "构建岗",
+      "spec": "builder/DAD995B48801A",
+      "criteria": [
+        "UP-02@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "同名对象可能变义，内容包导入失败后活动库和旧进度对应关系待核。",
+      "scope": "gap",
+      "acceptance": [
+        "核适读版本与变更表，未知依赖、冲突或缺件时确认活动库和原进度可成组恢复。拆题不能复制全部熟练度。"
+      ],
+      "refs": [
+        "builder/DD2265C198D91",
+        "builder/D10217D1EE9BF",
+        "builder/D63FEE5EAA8E5"
+      ],
+      "parent": "builder/ARCH-01.A3",
+      "aliases": []
+    },
+    {
+      "id": "UP-03",
+      "kind": "gap",
+      "revision": 1,
+      "title": "保留发布后缺陷与交付写入中断现场",
+      "owner": "构建岗",
+      "spec": "builder/DAD995B48801A",
+      "criteria": [
+        "UP-03@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "缺件、证书异常、异件和已发布问题需要不同处置。",
+      "scope": "gap",
+      "acceptance": [
+        "按受影响渠道记录发行号、摘要、失败现场及原责任方裁定。只在缺件且原凭证一致时核补交资格；恢复后核保存、重开和资源。"
+      ],
+      "refs": [
+        "builder/D6F0B15B7DF0F",
+        "builder/DB94C5C57A966",
+        "builder/DC598CC35D4E5"
+      ],
+      "parent": "builder/ARCH-01.A4",
+      "aliases": []
+    },
+    {
+      "id": "IF-01",
+      "kind": "gap",
+      "revision": 1,
+      "title": "按统一接口区分输出、错误和副作用",
+      "owner": "构建岗",
+      "spec": "builder/DA76D2A3D6469",
+      "criteria": [
+        "IF-01@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "解析、组装、应用构建、核验、查询、动作核对须各自返回真实范围。",
+      "scope": "gap",
+      "acceptance": [
+        "核模式版本、操作、状态、输入摘要、产物、问题。拒重复字段及未知语义。组合摘要、运行号、实物摘要、动作键不可互换。"
+      ],
+      "refs": [
+        "builder/DFB7DB4E1C41B",
+        "builder/DC598CC35D4E5"
+      ],
+      "parent": "builder/ARCH-01.A1",
+      "aliases": []
+    },
+    {
+      "id": "IF-02",
+      "kind": "asset",
+      "revision": 1,
+      "title": "只登记需保管和追溯的实物",
+      "owner": "构建岗",
+      "spec": "builder/DA76D2A3D6469",
+      "criteria": [
+        "IF-02@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "暂存物、唯一证据、可再生结果和受控依赖需要分别定性。",
+      "scope": "gap",
+      "acceptance": [
+        "按归属、来源、权限、摘要、保管、用途及可替代性核清单；相同字节保留多处适用关系，权限不随摘要传递。未知保留。"
+      ],
+      "refs": [
+        "builder/D1A637398C557",
+        "builder/D17C49C360B4F",
+        "builder/DEA79A35FFA09"
+      ],
+      "parent": "builder/ARCH-01.A2",
+      "aliases": []
+    },
+    {
+      "id": "KB-01",
+      "kind": "goal",
+      "revision": 2,
+      "title": "控制三仓定义和变更的影响范围",
+      "owner": "框架维护",
+      "spec": "builder/DA79AFEF6A1F2",
+      "criteria": [
+        "KB-01@2"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "文档组织调整的历史范围保留。差异澄清后同步 U22–U28、教16、B03。U07 已被取代，U08 已分解。只登记决定和验收差距，保留证据、推迟和停令。",
+      "scope": "gap",
+      "acceptance": [
+        "核原号、受益者、非目标、场景、版本与反例；决定、实施、验证分列。只沿变更边复核；文字移动不能重发。",
+        "按来源、目标、对象与版本只记净差异",
+        "决定、实现、验证、限制分栏",
+        "同义只加出处",
+        "先更新决定再改依赖",
+        "不留逐句历史",
+        "核对 34 项逐条映射、原号、变更前快照与本次声明修订。历史证据不转成当前通过。"
+      ],
+      "refs": [
+        "builder/DF8771CA56E30",
+        "builder/D2143707F5A76",
+        "builder/D8C94ADE53493",
+        "builder/DB0EE061E2B11",
+        "builder/D0FC26877BA8C",
+        "builder/DA0B9B5A01AC6",
+        "corelib/DF6FAEE29BDA1",
+        "corelib/D630DBD1F1FFC",
+        "corelib/D0C9B61C4E902",
+        "corelib/D15DDD680111B",
+        "corelib/DAEFEB4C33D87",
+        "corelib/D6A744A52E390",
+        "corelib/D84A365C39D1E",
+        "corelib/DCECB52446135"
+      ],
+      "parent": "builder/ARCH-01.A5",
+      "aliases": [
+        "文20261229-01",
+        "库13-01",
+        "corelib/库13-01",
+        "文20261229-03",
+        "教16",
+        "B03",
+        "U22",
+        "U23",
+        "U24",
+        "U25",
+        "U26",
+        "U27",
+        "U28"
+      ]
+    },
+    {
+      "id": "KB-02",
+      "kind": "goal",
+      "revision": 1,
+      "title": "分开基线、实票、决定和证据",
+      "owner": "框架维护",
+      "spec": "builder/DA0134FFAEE2D",
+      "criteria": [
+        "KB-02@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "只有三仓时可复原目标与缺口，无法证明真实票数或运行进度。",
+      "scope": "gap",
+      "acceptance": [
+        "同源四视图，五类对象分计。重建无派工、签收或权限；同版冲突保留，孤项和本地备注不覆盖，未知不写通过。"
+      ],
+      "refs": [
+        "builder/DF8771CA56E30",
+        "builder/D94BA22854C59",
+        "builder/DA0B9B5A01AC6",
+        "builder/DE90D713A8E3F",
+        "builder/D802ECB972890"
+      ],
+      "parent": "builder/ARCH-01.A5",
+      "aliases": [
+        "Q19"
+      ]
+    },
+    {
+      "id": "KB-03",
+      "kind": "gap",
+      "revision": 1,
+      "title": "派前隔离和日文暂停转报",
+      "owner": "框架维护",
+      "spec": "builder/DA0134FFAEE2D",
+      "criteria": [
+        "KB-03@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "污染、混岗和错误扩大暂停范围会造成独验失效。",
+      "scope": "gap",
+      "acceptance": [
+        "验前不带材料核历史。纯日文席遇非日文暂停，由父岗按同一事件转达日文报告一次；双语不随停，收讫不解封。禁用已到期外部岗位。"
+      ],
+      "refs": [
+        "builder/DAE3C63A239F3",
+        "builder/D7FE44B89908C"
+      ],
+      "parent": "builder/ARCH-01.A6",
+      "aliases": []
+    },
+    {
+      "id": "KB-04",
+      "kind": "gap",
+      "revision": 1,
+      "title": "抢占、原子领取与退修限次",
+      "owner": "框架维护",
+      "spec": "builder/DA0134FFAEE2D",
+      "criteria": [
+        "KB-04@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "既有演练不能证明真实并发交接。",
+      "scope": "gap",
+      "acceptance": [
+        "同键同输入复用既有结果，异输入留置；旧代次拒写，预约至应用分开留证。退修换独验、保留原判，重复退回先查因，不自动加额。"
+      ],
+      "refs": [
+        "builder/D6EE9C84D5A87",
+        "builder/D7FE44B89908C"
+      ],
+      "parent": "builder/ARCH-01.A6",
+      "aliases": []
+    },
+    {
+      "id": "KB-05",
+      "kind": "gap",
+      "revision": 1,
+      "title": "未知退出、迟到回件和未加载不得误重发",
+      "owner": "框架维护",
+      "spec": "builder/DA0134FFAEE2D",
+      "criteria": [
+        "KB-05@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "进程消失、超时和 notLoaded 均不能推断未执行或空闲。",
+      "scope": "gap",
+      "acceptance": [
+        "未知效果最多分时三查，零重投，单项升级。迟到原件只补一次，人工留置等裁定；确证未投料终态才回收。"
+      ],
+      "refs": [
+        "builder/D31C4A5930A7D",
+        "builder/DD5C386A83DF3"
+      ],
+      "parent": "builder/ARCH-01.A7",
+      "aliases": []
+    },
+    {
+      "id": "KB-06",
+      "kind": "gap",
+      "revision": 2,
+      "title": "补库和异常仅按变化去重",
+      "owner": "总协调",
+      "spec": "builder/DA0134FFAEE2D",
+      "criteria": [
+        "KB-06@2"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "空队、同因双线故障、审批提示不能反复打扰或全线锁死。",
+      "scope": "gap",
+      "acceptance": [
+        "原设计要求扣除预占及消耗后至少两个完整批次。半批、未入队均不计。暂停期间不触发。",
+        "同因合并，总协调和相关次岗空闲无在途才提示一次。未决只冻结冲突范围，其他独立后继分流。"
+      ],
+      "refs": [
+        "builder/D164877C16A84",
+        "builder/D3DC114D53434",
+        "app/DD97D373769EB"
+      ],
+      "parent": "builder/ARCH-01.A8",
+      "aliases": [
+        "WF15"
+      ]
+    },
+    {
+      "id": "KB-07",
+      "kind": "gap",
+      "revision": 1,
+      "title": "持续有票时保留专项窗口",
+      "owner": "总协调",
+      "spec": "builder/DA0134FFAEE2D",
+      "criteria": [
+        "KB-07@1"
+      ],
+      "depends": [],
+      "state": "gap",
+      "detail": "普通任务一直续领会使发布和复核错过安全交接。",
+      "scope": "gap",
+      "acceptance": [
+        "专项前置满足且无活票无在途，在自然交还点核一次限时窗口。过期未启动释放，约两小时仅为检查点，无增量不发。"
+      ],
+      "refs": [
+        "builder/D9F2AEDB3AC36",
+        "builder/D3DC114D53434"
+      ],
+      "parent": "builder/ARCH-01.A8",
+      "aliases": []
+    },
+    {
+      "id": "KB-08",
+      "kind": "research",
+      "revision": 1,
+      "title": "按实际维护净收益选择附加组件",
+      "owner": "框架维护",
+      "spec": "builder/DA79AFEF6A1F2",
+      "criteria": [
+        "KB-08@1"
+      ],
+      "depends": [],
+      "state": "unknown",
+      "detail": "合成性能不足以判断真实工程需要容器或常驻编排服务。",
+      "scope": "unknown",
+      "acceptance": [
+        "有可复现故障才比较同负载冷启动、热构建、人工步骤、丢失重复、可删除逻辑及回退成本。"
+      ],
+      "refs": [
+        "builder/D4151EA406B73",
+        "builder/D46F57F8360AF",
+        "builder/DEA79A35FFA09"
+      ],
+      "parent": "builder/ARCH-01.A2",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+* -text
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.html text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
