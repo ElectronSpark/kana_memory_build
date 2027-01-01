@@ -12,7 +12,6 @@ import argparse
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,15 +22,13 @@ BUILDER = Path(__file__).resolve().parent
 ROOTS = {"app": BUILDER.parent / "app", "builder": BUILDER, "corelib": BUILDER.parent / "corelib"}
 BASELINE = BUILDER / "config" / "verify-baseline.json"
 PY = [sys.executable, "-B", "-X", "utf8"]
+DELETE = "import os,shutil,sys; shutil.rmtree(sys.argv[1], onexc=lambda f,p,e: (os.chmod(p, 0o600), f(p)))"
 
 
 def environment():
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1")
-    env.pop("PYTHONPATH", None)
-    env.pop("PYTHONHOME", None)
-    if os.name != "nt":
-        env.setdefault("TOGA_BACKEND", "toga_dummy")
-    return env
+    kept = {key: value for key, value in os.environ.items() if key not in ("PYTHONPATH", "PYTHONHOME")}
+    backend = {} if os.name == "nt" else {"TOGA_BACKEND": "toga_dummy"}
+    return {**backend, **kept, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1"}
 
 
 def git(repo, *args):
@@ -107,6 +104,8 @@ def main():
     log_dir.mkdir(parents=True, exist_ok=True)
     if any(log_dir.iterdir()):
         parser.error("--log-dir 必须是空目录")
+    (own / "tmp").mkdir()
+    os.environ.update(dict.fromkeys(("TEMP", "TMP", "TMPDIR"), str(own / "tmp")))   # nothing lands in the system folder
 
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
     floors = baseline["minimum_tests"]
@@ -148,7 +147,8 @@ def main():
         {"passed": passed, "release_mode": args.release, "heads": heads, "release_blockers": reasons,
          "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
     if passed:
-        shutil.rmtree(own / "core", ignore_errors=True)
+        for part in ("core", "tmp"):   # Git objects are read-only on Windows; anything left is moved away by tidy
+            subprocess.run([*PY, "-c", DELETE, str(own / part)], stderr=subprocess.DEVNULL)
     return 0 if passed else 1
 
 

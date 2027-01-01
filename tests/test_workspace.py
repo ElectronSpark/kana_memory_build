@@ -1,7 +1,6 @@
 """Exercise the workspace tool on throwaway repositories with a local origin."""
 import json
 import os
-import shutil
 import subprocess
 import time
 from datetime import datetime, timedelta
@@ -155,10 +154,10 @@ def test_same_branch_in_main_checkout_survives(base):
 
 
 def test_unreachable_origin_or_broken_clone_refuses_but_list_still_works(base, task):
-    shutil.rmtree(base.parent / "origin/app")
+    (base.parent / "origin/app").rename(base.parent / "origin/gone")
     with pytest.raises(w.Refused):
         w.finish(base, "12-demo")
-    shutil.rmtree(task / "src/builder/.git")
+    (task / "src/builder/.git").rename(base.parent / "builder-git")
     with pytest.raises(w.Refused):
         w.finish(base, "12-demo")
     assert task.exists() and "12-demo" in w.listing(base)[0]
@@ -210,7 +209,7 @@ def test_failed_creation_can_be_retried(base):
 
 
 def test_damaged_workspace_can_be_abandoned_into_trash(base, task):
-    shutil.rmtree(task / "src/app/.git")
+    (task / "src/app/.git").rename(base.parent / "app-git")
     (task / "task.json").unlink()
     with pytest.raises(w.Refused):
         w.finish(base, "12-demo")

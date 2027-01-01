@@ -81,3 +81,72 @@ jobs:
       - name: Show the end of each log
         if: failure()
         run: tail -n 60 "$RUNNER_TEMP"/km-verify/*.log || true
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell   # Windows PowerShell 5.1, the version every Windows machine has
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: KanaMemory/builder
+          persist-credentials: false
+
+      - name: Read pinned revisions
+        id: pins
+        run: |
+          foreach ($p in (Get-Content -Raw KanaMemory\builder\west.yml | ConvertFrom-Json).manifest.projects) {
+            "$($p.name)=$($p.revision)" | Out-File $env:GITHUB_OUTPUT -Append -Encoding ascii
+          }
+
+      - uses: actions/checkout@v6
+        with:
+          repository: ElectronSpark/Kana_memory
+          path: KanaMemory/app
+          ref: ${{ steps.pins.outputs.app }}
+          persist-credentials: false
+
+      - uses: actions/checkout@v6
+        with:
+          repository: ElectronSpark/kana_memory_corelib
+          path: KanaMemory/corelib
+          ref: ${{ steps.pins.outputs.corelib }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Prepare the environment as BUILD.md describes
+        working-directory: KanaMemory/builder
+        run: ..\app\environment\bootstrap_windows.ps1
+
+      - name: Check the three repositories
+        working-directory: KanaMemory/builder
+        run: |
+          & ..\..\KanaMemory-Build\.venv\Scripts\python.exe -B -X utf8 verify.py
+          if ($LASTEXITCODE) {
+            Get-ChildItem ..\..\KanaMemory-Build\verify-*\*.log | ForEach-Object { "== $_"; Get-Content $_ -Tail 60 }
+            exit 1
+          }
+
+      - name: Create and retire a workspace
+        working-directory: KanaMemory/builder
+        run: |
+          $py = Resolve-Path ..\..\KanaMemory-Build\.venv\Scripts\python.exe
+          & $py -X utf8 workspace.py new prep-trial --edit app --by CI --purpose "windows check"
+          if ($LASTEXITCODE) { exit 1 }
+          $task = Resolve-Path ..\..\KanaMemory-Work\prep-trial
+          Set-Content $task\keep\a.txt x
+          & $py -X utf8 workspace.py finish prep-trial
+          if (-not $LASTEXITCODE) { throw 'finish must refuse while keep has content' }
+          Remove-Item $task\keep\a.txt
+          & $py -X utf8 workspace.py finish prep-trial
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem ..\..\KanaMemory-Work\_trash | Rename-Item -NewName 'prep-trial--20200101-000000'
+          & $py -X utf8 workspace.py tidy
+          if (Test-Path ..\..\KanaMemory-Work\_trash\prep-trial*) { throw 'tidy must empty old trash' }
+          git -C ..\app fsck --connectivity-only
+          if ($LASTEXITCODE) { exit 1 }
