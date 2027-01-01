@@ -100,12 +100,12 @@ def main():
                         "detail": "；".join(reasons), "seconds": 0, "log": ""})
 
     unit = [*PY, "-m", "unittest", "discover", "-s"]
+    pytest = [*PY, "-m", "pytest", "-q", "-p", "no:cacheprovider"]  # also collects unittest classes
     steps = [
         ("app-architecture", [*PY, "tools/check_architecture.py"], "app", 120, None),
-        ("app-tests", [*unit, "tests"], "app", 900, floors["app"]),
+        ("app-tests", [*pytest, "tests"], "app", 900, floors["app"]),
         ("corelib-tests", [*unit, "tests"], "corelib", 300, floors["corelib"]),
-        ("builder-tests", [*PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], "builder", 300,
-         floors["builder"]),
+        ("builder-tests", [*pytest, "tests"], "builder", 300, floors["builder"]),
         ("builder-hygiene", [*PY, "build.py", "check-repo"], "builder", 120, None),
     ]
     if args.full or args.release:

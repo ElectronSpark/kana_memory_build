@@ -17,9 +17,10 @@ $py = Join-Path $env:KM_BUILD_ROOT '.venv\Scripts\python.exe'
 & $py -B -X utf8 verify.py --release        # 发布候选：再要求三仓干净且与 west.yml 一致
 ```
 
-Linux（云端 agent）用下面的环境，只能跑检查，不能打包：
+Linux（云端 agent）用下面的环境，只能跑检查，不能打包。`--full` 的输出写到 `KM_BUILD_ROOT`，它必须在三仓的父目录之外，也不能在任何 Git 仓库里。不设时用父目录旁的 `KanaMemory-Build`。
 
 ```bash
+export KM_BUILD_ROOT=/tmp/km-build
 python3.13 -m venv ../km-venv
 ../km-venv/bin/python -m pip install -r config/verify-linux.txt
 TOGA_BACKEND=toga_dummy ../km-venv/bin/python -B -X utf8 verify.py
