@@ -26,7 +26,10 @@ git -C ../corelib status --short
 
 需要 Git、PowerShell（系统自带的 5.1 或 7 都可以）、可用的引导 Python、pip 和首次公共依赖下载权限。示例在源码父目录之外自动计算构建根。环境只准备一份，各任务共用。打包只在主文件夹做，用完运行 `workspace.py tidy` 清理旧输出，要留的安装包按 [工作流](WORKFLOW.md)的“文件放哪里”保存。已具备同版锁定环境时可直接指定仓外解释器。
 
+Windows 默认禁止运行脚本文件，所以下面第一行先放行。它只对当前 PowerShell 进程有效，关掉就失效，不改系统设置。第 4、5 节的 `.ps1` 也一样，每个新进程都要先运行这一行。不要改用 `CurrentUser` 或 `LocalMachine` 范围。
+
 ```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 $workspace = Split-Path -Parent (Get-Location).Path
 $env:KM_BUILD_ROOT = Join-Path (Split-Path -Parent $workspace) 'KanaMemory-Build'
 & ..\app\environment\bootstrap_windows.ps1

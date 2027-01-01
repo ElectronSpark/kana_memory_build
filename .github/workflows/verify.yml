@@ -121,7 +121,21 @@ jobs:
 
       - name: Prepare the environment as BUILD.md describes
         working-directory: KanaMemory/builder
-        run: ..\app\environment\bootstrap_windows.ps1
+        run: |
+          # Run the documented commands themselves, under the policy a normal Windows machine starts with.
+          $doc = [IO.File]::ReadAllText("$PWD\BUILD.md") -replace "`r", ''
+          $steps = [regex]::Match($doc, '(?s)\n## 2.*?```powershell\n(.*?)```').Groups[1].Value
+          if (-not $steps.Contains('bootstrap_windows.ps1')) { throw 'BUILD.md section 2 has no bootstrap command' }
+          function Invoke-Restricted([string]$code) {
+            $code = "`$ErrorActionPreference = 'Stop'`n$code`nexit `$LASTEXITCODE"
+            $bytes = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($code))
+            powershell -NoProfile -ExecutionPolicy Restricted -EncodedCommand $bytes
+          }
+          $ErrorActionPreference = 'Continue'
+          Invoke-Restricted '& ..\app\environment\bootstrap_windows.ps1'
+          if (-not $LASTEXITCODE) { throw 'this runner does not block scripts, so the check proves nothing' }
+          Invoke-Restricted $steps
+          if ($LASTEXITCODE) { exit 1 }
 
       - name: Check the three repositories
         working-directory: KanaMemory/builder
