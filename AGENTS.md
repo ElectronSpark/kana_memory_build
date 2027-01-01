@@ -11,7 +11,7 @@
 ## 命令
 
 ```powershell
-$py = Join-Path $env:KM_BUILD_ROOT '.venv\Scripts\python.exe'
+$py = 'E:\KanaMemory-Build\.venv\Scripts\python.exe'   # 缺少时按 BUILD.md 第 2 步准备
 & $py -B -X utf8 verify.py                  # 日常：结构检查和三仓测试
 & $py -B -X utf8 verify.py --full           # 另外组装内容包并深度校验
 & $py -B -X utf8 verify.py --release        # 发布候选：再要求三仓干净且与 west.yml 一致
@@ -34,6 +34,7 @@ TOGA_BACKEND=toga_dummy ../km-venv/bin/python -B -X utf8 verify.py
 |---|---|
 | `west.yml` | 锁定 `app` 和 `corelib` 的提交，是组合版本的唯一依据 |
 | `verify.py`、`config/verify-baseline.json` | 三仓统一检查，以及测试数量下限 |
+| `workspace.py` | 创建、列出和清理任务工作区，清理先进回收区，7 天后才删 |
 | `build.py` | `prepare` 组装内容包，`verify` 组装并深度校验，`check-repo` 查本仓配置和隐私信息 |
 | `build_android.ps1` | 组装并打包 APK。它不运行 `build.py verify` |
 | `assemble_cached.ps1` | 用已有的校验报告和本地缓存离线打包 |
@@ -45,7 +46,7 @@ TOGA_BACKEND=toga_dummy ../km-venv/bin/python -B -X utf8 verify.py
 
 - 更新 `west.yml` 前，先让两仓的提交通过检查，并确认提交已进入各自的 `main`。同时提交测试数量下限的变化。
 - 测试数量下限只许升，不许降。例外只按 `WORKFLOW.md` 的“合并”一节处理。
-- 构建输出只放在 `KM_BUILD_ROOT` 下，不写进任何仓库。每次构建用新目录。
+- 所有文件只放 `WORKFLOW.md` 的“文件放哪里”规定的三处。构建输出只放在 `KM_BUILD_ROOT` 下，每次构建用新目录，用完运行 `workspace.py tidy`。
 - 一个版本号只对应一组源码提交。内容有变就换新的构建号。
 - 某份报告只能证明它检查过的那一份产物，不能用来证明重新打包后的文件。
 - 检查失败时停下来看日志，不要用别的目录里的文件补齐。
@@ -58,7 +59,7 @@ TOGA_BACKEND=toga_dummy ../km-venv/bin/python -B -X utf8 verify.py
 
 - 签名、密钥、应用身份和 `application_id`。
 - 装机、发布。
-- 删除构建产物、别人的工作树或分支。
+- 删除别人的工作区或分支，以及来历不明的文件。自己的工作区用 `workspace.py finish` 清理，不用问。
 
 ## 完成标准
 

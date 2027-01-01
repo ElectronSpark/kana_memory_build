@@ -4,14 +4,15 @@
   python -B -X utf8 verify.py --full           plus the offline core build and deep validation
   python -B -X utf8 verify.py --release        --full, and requires clean trees at the west.yml commits
 
-Writes logs to a new directory outside the repositories; --full also writes one run-* directory below the build
-root. Never signs, installs or publishes.
+Writes one new verify-* directory below the build root and deletes only the packages it built there itself, after
+they pass. Never signs, installs or publishes.
 Exit code 0 means every requested step passed.
 """
 import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -39,6 +40,19 @@ def git(repo, *args):
     if done.returncode:
         raise RuntimeError(done.stderr.strip() or f"git failed in {repo}")
     return done.stdout.strip()
+
+
+def layout(allowed):
+    """Top-level names that do not belong in a repository, and ignored leftovers Git would never mention."""
+    wrong, hidden = [], []
+    for repo, root in ROOTS.items():
+        known = set(allowed[repo])
+        visible = git(repo, "-c", "core.quotepath=false", "ls-files", "--cached", "--others", "--exclude-standard")
+        names = {line.split("/", 1)[0] for line in visible.splitlines()}
+        wrong += [f"{repo}/{name}" for name in sorted(names - known)]
+        present = {item.name for item in root.iterdir()} - {".git", "__pycache__", ".pytest_cache", ".ruff_cache"}
+        hidden += [f"{repo}/{name}" for name in sorted(present - known - names)]
+    return wrong, hidden
 
 
 def sources():
@@ -84,16 +98,22 @@ def main():
     for repo, root in ROOTS.items():
         if not root.is_dir():
             parser.error(f"缺少同级仓库 {repo}：{root}")
-    log_dir = (args.log_dir or Path(tempfile.mkdtemp(prefix="km-verify-"))).resolve()
-    if any(log_dir.is_relative_to(root.resolve()) for root in ROOTS.values()):
-        parser.error("--log-dir 必须在三个仓库之外")
+    base = Path(os.environ.get("KM_BUILD_ROOT") or BUILDER.parent.parent / "KanaMemory-Build").resolve()
+    if any(path.resolve().is_relative_to(root.resolve()) for path in (base, args.log_dir or base) for root in ROOTS.values()):
+        parser.error("KM_BUILD_ROOT 和 --log-dir 必须在三个仓库之外")
+    base.mkdir(parents=True, exist_ok=True)
+    own = Path(tempfile.mkdtemp(prefix=time.strftime("verify-%Y%m%d-%H%M%S-"), dir=base))
+    log_dir = (args.log_dir or own).resolve()
     log_dir.mkdir(parents=True, exist_ok=True)
     if any(log_dir.iterdir()):
         parser.error("--log-dir 必须是空目录")
 
-    floors = json.loads(BASELINE.read_text(encoding="utf-8"))["minimum_tests"]
+    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
+    floors = baseline["minimum_tests"]
     heads, reasons = sources()
-    results = []
+    wrong, hidden = layout(baseline["top_level"])
+    results = [{"step": "layout", "status": "FAIL" if wrong else "PASS", "seconds": 0, "log": "",
+                "detail": "不该出现在仓库根目录：" + "、".join(wrong) if wrong else ""}]
     if args.release:
         results.append({"step": "release-sources", "status": "FAIL" if reasons else "PASS",
                         "detail": "；".join(reasons), "seconds": 0, "log": ""})
@@ -107,8 +127,8 @@ def main():
         ("builder-hygiene", [*PY, "build.py", "check-repo"], "builder", 120, None),
     ]
     if args.full or args.release:
-        # build.py picks a fresh run-* directory below KM_BUILD_ROOT; its path is in core-build.log.
-        steps.append(("core-build", [*PY, "build.py", "verify"], "builder", 3600, None))
+        steps.append(("core-build", [*PY, "build.py", "verify", "--resources-out", str(own / "core" / "resources"),
+                                     "--dist-out", str(own / "core" / "dist")], "builder", 3600, None))
     for name, command, repo, timeout, floor in steps:
         results.append(run(name, command, ROOTS[repo], log_dir, timeout, floor))
 
@@ -118,6 +138,8 @@ def main():
         print(f"{item['status']:4}  {item['step']:<18} {item['seconds']:>7}s  {item['detail']}")
         if item["status"] == "FAIL" and item["log"]:
             print(f"      日志：{item['log']}")
+    if hidden:
+        print("注意：这些内容被 Git 忽略，清理时会丢失。要留就移走，不要就删掉：" + "、".join(hidden))
     if reasons and not args.release:
         print("注意：当前源码不能作为发布候选。" + "；".join(reasons))
     passed = all(item["status"] == "PASS" for item in results)
@@ -125,6 +147,8 @@ def main():
     (log_dir / "summary.json").write_text(json.dumps(
         {"passed": passed, "release_mode": args.release, "heads": heads, "release_blockers": reasons,
          "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
+    if passed:
+        shutil.rmtree(own / "core", ignore_errors=True)
     return 0 if passed else 1
 
 

@@ -2,6 +2,11 @@
   "minimum_tests": {
     "app": 345,
     "corelib": 129,
-    "builder": 16
+    "builder": 46
+  },
+  "top_level": {
+    "app": [".gitattributes", ".github", ".gitignore", "AGENTS.md", "CLAUDE.md", "LICENSE", "LICENSE-SCOPE.txt", "README.md", "app", "clean-source-manifest.json", "config", "demo", "docs", "environment", "tests", "tools"],
+    "builder": [".gitattributes", ".github", ".gitignore", "AGENTS.md", "BUILD.md", "CLAUDE.md", "LICENSE", "README.md", "WORKFLOW.md", "assemble_cached.ps1", "build.py", "build_android.ps1", "clean", "config", "docs", "tests", "verify.py", "west.yml", "workspace.py"],
+    "corelib": [".gitattributes", ".github", ".gitignore", "AGENTS.md", "CLAUDE.md", "LICENSE", "NOTICE.txt", "README.md", "annotation_sources", "content_sources", "docs", "glyph_origins", "lexicon_sources", "media", "reference-only", "references", "source_bundles", "tests", "tools"]
   }
 }

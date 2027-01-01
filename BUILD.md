@@ -24,7 +24,7 @@ git -C ../corelib status --short
 
 ## 2　准备环境
 
-需要 Git、PowerShell、可用的引导 Python、pip 和首次公共依赖下载权限。示例在源码父目录之外自动计算构建根。多工作空间应显式选择各自未占用的短 ASCII 目录，避开临时区、链接和任何工作树。已具备同版锁定环境时可直接指定仓外解释器。
+需要 Git、PowerShell、可用的引导 Python、pip 和首次公共依赖下载权限。示例在源码父目录之外自动计算构建根。环境只准备一份，各任务共用。打包只在主文件夹做，用完运行 `workspace.py tidy` 清理旧输出，要留的安装包按 [工作流](WORKFLOW.md)的“文件放哪里”保存。已具备同版锁定环境时可直接指定仓外解释器。
 
 ```powershell
 $workspace = Split-Path -Parent (Get-Location).Path
