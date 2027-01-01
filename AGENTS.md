@@ -54,7 +54,7 @@ TOGA_BACKEND=toga_dummy ../km-venv/bin/python -B -X utf8 verify.py
 
 重启前的代码、编排系统和看板登记都在分支 `archive/main-before-restart` 和 `archive/main-20261230`。只用来查旧内容，不要从那里恢复工作流，也不要按其中的文件派工。
 
-## 红区：先得到用户同意
+## 红区：由用户决定
 
 - 签名、密钥、应用身份和 `application_id`。
 - 装机、发布。
