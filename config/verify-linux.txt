@@ -1,0 +1,10 @@
+# Host checks on Linux only. Windows uses app/environment/windows-py313.lock.txt.
+fsrs==6.3.2
+toga-core==0.5.7
+toga-dummy==0.5.7
+travertino==0.5.7
+jsonschema==4.26.0
+cryptography==50.0.2
+pytest==9.1.1
+tzdata==2026.5
+psutil==7.2.2

@@ -1,0 +1,9 @@
+// New (empty) GRADLE_USER_HOME. The offline repository contains original published files only.
+def source = new File(System.getenv('KM_MAVEN'))
+if (!gradle.startParameter.offline || !source.isAbsolute() || !source.isDirectory()) {
+    throw new GradleException('An offline build with a verified Maven repository is required')
+}
+gradle.beforeProject { p ->
+    p.buildscript.repositories.maven { url = source.toURI() }
+    p.repositories.maven { url = source.toURI() }
+}

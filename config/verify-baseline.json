@@ -1,0 +1,7 @@
+{
+  "minimum_tests": {
+    "app": 345,
+    "corelib": 129,
+    "builder": 16
+  }
+}

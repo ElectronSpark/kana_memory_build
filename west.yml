@@ -1,0 +1,21 @@
+{
+  "manifest": {
+    "projects": [
+      {
+        "name": "app",
+        "path": "app",
+        "url": "../app",
+        "revision": "d86a0cd2782fd122028f408f4a056b6e38b18568"
+      },
+      {
+        "name": "corelib",
+        "path": "corelib",
+        "url": "../corelib",
+        "revision": "00491c8d493465a7e01c49dab44ead65414d05de"
+      }
+    ],
+    "self": {
+      "path": "builder"
+    }
+  }
+}

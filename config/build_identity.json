@@ -1,0 +1,6 @@
+{
+  "format": "kanamemory-build-identity-v1",
+  "profile": "personal",
+  "bundle": "org.kanamemory.full",
+  "formal_name": "KanaMemory"
+}

@@ -1,0 +1,72 @@
+name: 开发任务
+description: 让没有任何背景的 agent 也能独立完成
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标
+      description: 完成后，用户能看到什么不同？
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收条件
+      description: 每条都要能判断对错。至少写一个“以前会错，现在应该对”的例子。
+      placeholder: |
+        - [ ] 
+    validations:
+      required: true
+  - type: checkboxes
+    id: repos
+    attributes:
+      label: 涉及仓库
+      options:
+        - label: app
+        - label: corelib
+        - label: builder
+  - type: textarea
+    id: scope
+    attributes:
+      label: 允许修改的范围
+      description: 写目录或文件。不在这里的都不能改。
+    validations:
+      required: true
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: 不做什么
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: 风险区
+      description: 选红区，即表示用户授权在上述范围内修改红区。
+      options:
+        - 绿
+        - 黄
+        - 红
+    validations:
+      required: true
+  - type: dropdown
+    id: writer
+    attributes:
+      label: 由谁实现
+      description: 另一家负责复核。
+      options:
+        - Claude
+        - Codex
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: 费用或用量上限
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 依据
+      description: 决定编号、文件路径或复现步骤。
