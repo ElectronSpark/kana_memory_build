@@ -17,9 +17,10 @@ $py = Join-Path $env:KM_BUILD_ROOT '.venv\Scripts\python.exe'
 & $py -B -X utf8 verify.py --release        # 发布候选：再要求三仓干净且与 west.yml 一致
 ```
 
-Linux（云端 agent）用下面的环境，只能跑检查，不能打包：
+Linux（云端 agent）用下面的环境，只能跑检查，不能打包。`--full` 的输出写到 `KM_BUILD_ROOT`，它必须在三仓的父目录之外，也不能在任何 Git 仓库里。不设时用父目录旁的 `KanaMemory-Build`。
 
 ```bash
+export KM_BUILD_ROOT=/tmp/km-build
 python3.13 -m venv ../km-venv
 ../km-venv/bin/python -m pip install -r config/verify-linux.txt
 TOGA_BACKEND=toga_dummy ../km-venv/bin/python -B -X utf8 verify.py
@@ -43,7 +44,7 @@ TOGA_BACKEND=toga_dummy ../km-venv/bin/python -B -X utf8 verify.py
 ## 规则
 
 - 更新 `west.yml` 前，先让两仓的提交通过检查，并确认提交已进入各自的 `main`。同时提交测试数量下限的变化。
-- 测试数量下限只许升，不许降。确需删除测试时，先得到用户同意。
+- 测试数量下限只许升，不许降。例外只按 `WORKFLOW.md` 的“合并”一节处理。
 - 构建输出只放在 `KM_BUILD_ROOT` 下，不写进任何仓库。每次构建用新目录。
 - 一个版本号只对应一组源码提交。内容有变就换新的构建号。
 - 某份报告只能证明它检查过的那一份产物，不能用来证明重新打包后的文件。
@@ -53,10 +54,10 @@ TOGA_BACKEND=toga_dummy ../km-venv/bin/python -B -X utf8 verify.py
 
 重启前的代码、编排系统和看板登记都在分支 `archive/main-before-restart` 和 `archive/main-20261230`。只用来查旧内容，不要从那里恢复工作流，也不要按其中的文件派工。
 
-## 红区：先得到用户同意
+## 红区：由用户决定
 
 - 签名、密钥、应用身份和 `application_id`。
-- 合并、装机、发布。
+- 装机、发布。
 - 删除构建产物、别人的工作树或分支。
 
 ## 完成标准

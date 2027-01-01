@@ -65,9 +65,8 @@ def run(name, command, cwd, log_dir, timeout, floor=None):
     except subprocess.TimeoutExpired:
         code, detail = 1, f"超过 {timeout} 秒"
     if floor is not None and code == 0:
-        # unittest prints "Ran N tests"; pytest prints "N passed".
         text = log.read_text(encoding="utf-8", errors="replace")
-        found = re.search(r"^Ran (\d+) tests?", text, re.M) or re.search(r"(\d+) passed", text)
+        found = re.search(r"(\d+) passed", text)
         count = int(found.group(1)) if found else 0
         detail = f"{count} 个测试"
         if count < floor:
@@ -99,13 +98,12 @@ def main():
         results.append({"step": "release-sources", "status": "FAIL" if reasons else "PASS",
                         "detail": "；".join(reasons), "seconds": 0, "log": ""})
 
-    unit = [*PY, "-m", "unittest", "discover", "-s"]
+    pytest = [*PY, "-m", "pytest", "-q", "-p", "no:cacheprovider"]  # also collects unittest classes
     steps = [
         ("app-architecture", [*PY, "tools/check_architecture.py"], "app", 120, None),
-        ("app-tests", [*unit, "tests"], "app", 900, floors["app"]),
-        ("corelib-tests", [*unit, "tests"], "corelib", 300, floors["corelib"]),
-        ("builder-tests", [*PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], "builder", 300,
-         floors["builder"]),
+        ("app-tests", [*pytest, "tests"], "app", 900, floors["app"]),
+        ("corelib-tests", [*pytest, "tests"], "corelib", 300, floors["corelib"]),
+        ("builder-tests", [*pytest, "tests"], "builder", 300, floors["builder"]),
         ("builder-hygiene", [*PY, "build.py", "check-repo"], "builder", 120, None),
     ]
     if args.full or args.release:
@@ -114,6 +112,8 @@ def main():
     for name, command, repo, timeout, floor in steps:
         results.append(run(name, command, ROOTS[repo], log_dir, timeout, floor))
 
+    for repo, root in ROOTS.items():
+        print(f"检查对象  {repo:<8} {heads[repo][:9]}  {root}")
     for item in results:
         print(f"{item['status']:4}  {item['step']:<18} {item['seconds']:>7}s  {item['detail']}")
         if item["status"] == "FAIL" and item["log"]:
