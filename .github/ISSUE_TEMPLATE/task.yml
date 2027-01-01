@@ -1,6 +1,13 @@
 name: 开发任务
 description: 让没有任何背景的 agent 也能独立完成
 body:
+  - type: input
+    id: parent
+    attributes:
+      label: 所属目标
+      description: 用户已确认的目标 Issue 编号。
+    validations:
+      required: true
   - type: textarea
     id: goal
     attributes:
@@ -42,7 +49,7 @@ body:
     id: risk
     attributes:
       label: 风险区
-      description: 选红区，即表示用户授权在上述范围内修改红区。
+      description: 选红区，合并前须满足 WORKFLOW.md 中红区的额外条件。
       options:
         - 绿
         - 黄
