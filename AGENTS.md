@@ -5,14 +5,14 @@
 ## 开始前
 
 1. 以用户当前的指令和 `main` 为准。文档里的旧状态描述不代表现状。
-2. 先认领任务，再从 `main` 新建分支和独立工作树，一次只做一件事。
-3. 任务、认领和复核的规则在 `WORKFLOW.md`。没有任务单就先问用户，不要自己找活干。
+2. 先读 `WORKFLOW.md` 的“当前阶段”，按它开工。任务在 `workspace.py new` 建的工作区里做，一次只做一件事。
+3. 不要自己找活干，没有明确的任务就先问用户。
 
 ## 命令
 
 ```powershell
-$py = 'E:\KanaMemory-Build\.venv\Scripts\python.exe'   # 缺少时按 BUILD.md 第 2 步准备
-& $py -B -X utf8 verify.py                  # 日常：结构检查和三仓测试
+$py = 'E:\KanaMemory-Build\.venv\Scripts\python.exe'   # 缺少，或上次准备没有成功时，按 BUILD.md 第 2 步重跑，不用先删除
+& $py -B -X utf8 verify.py                  # 日常：结构检查和三仓测试，Windows 约 6 分钟，Linux 约 3 分钟
 & $py -B -X utf8 verify.py --full           # 另外组装内容包并深度校验
 & $py -B -X utf8 verify.py --release        # 发布候选：再要求三仓干净且与 west.yml 一致
 ```

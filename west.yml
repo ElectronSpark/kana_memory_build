@@ -5,13 +5,13 @@
         "name": "app",
         "path": "app",
         "url": "../app",
-        "revision": "68f38dc2db2fc3d158770d569c7c6a8133f7a454"
+        "revision": "7ca331f1b8caa7bcc45f9f3dd663163ed1c36073"
       },
       {
         "name": "corelib",
         "path": "corelib",
         "url": "../corelib",
-        "revision": "08d4d21d81003e633ccf75abc1af8d091ee05737"
+        "revision": "a806f85b77bd05ca4f915fe9888bf2c456507910"
       }
     ],
     "self": {

@@ -60,7 +60,7 @@ body:
     id: writer
     attributes:
       label: 由谁实现
-      description: 另一家负责复核。
+      description: 只是当前安排，可以更换。由没有参与实现的新会话复核。
       options:
         - Claude
         - Codex
@@ -70,6 +70,7 @@ body:
     id: budget
     attributes:
       label: 费用或用量上限
+      description: 没有特别要求就写“2 小时”。
     validations:
       required: true
   - type: textarea
