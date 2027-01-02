@@ -5,7 +5,7 @@
         "name": "app",
         "path": "app",
         "url": "../app",
-        "revision": "f8f550e50aa49aa1600eff686fdb91c37954508b"
+        "revision": "b81a8ec30609cfade1431a10f9d38ad975eb6da7"
       },
       {
         "name": "corelib",
